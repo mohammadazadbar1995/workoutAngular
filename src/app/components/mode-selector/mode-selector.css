@@ -1,0 +1,89 @@
+.page-container {
+  background-image: url('/assets/images/gym-bg.svg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 40px;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+}
+
+/* Header section */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 200px;
+  width: auto;
+}
+
+.brand-name {
+  font-size: 28px;
+  font-weight: 700;
+  color: #2141ff;
+}
+
+/* Date section */
+.date-section {
+  text-align: right;
+  color: black;
+  font-weight: 700;
+}
+
+/* Center buttons */
+.button-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mode-btn {
+  width: 260px;
+  height: 70px;
+  border: 3px solid black;
+  border-radius: 40px;
+  background-color: #2141ff;
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mode-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgba(33, 65, 255, 0.4);
+}
+
+/* Footer */
+.footer-text {
+  text-align: center;
+  font-size: 60px;
+  font-weight: 700;
+  background: linear-gradient(to right, #5c12dc 30%, #082bc9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 10px;
+}

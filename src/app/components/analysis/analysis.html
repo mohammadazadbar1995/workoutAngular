@@ -1,0 +1,42 @@
+<div class="analysis-page">
+  <div class="logo">
+    <img src="assets/images/logo.svg" alt="Mobix Logo" />
+  </div>
+
+  <div class="content">
+    @if (correctText.trim()) {
+    <pre class="text-box correct" dir="rtl">
+      <h3>روش انجام صحیح</h3>
+      <p>{{ correctText }}</p>
+    </pre>
+    }@else {
+    <ng-template #leftPlaceholder>
+      <div class="text-box correct empty"></div>
+    </ng-template>
+
+    }
+
+    <div class="main-image-wrapper">
+      <img
+        [src]="imageUrl || defaultImage"
+        (error)="onImageError($event)"
+        alt="Analysis Image"
+        class="main-image"
+      />
+    </div>
+
+    @if (errorText.trim()) {
+    <pre class="text-box error" dir="rtl">
+      <h3>خطا</h3>
+      <p>{{ errorText }}</p>
+    </pre>
+    }@else {
+
+    <ng-template #rightPlaceholder>
+      <div class="text-box error empty"></div>
+    </ng-template>
+    }
+
+    <button class="back-btn" (click)="goToModeSelector()">Back</button>
+  </div>
+</div>

@@ -1,0 +1,46 @@
+<div class="analysis-page">
+  <div class="logo">
+    <img src="assets/images/logo.svg" alt="Mobix Logo" />
+  </div>
+
+  <div class="content">
+    @if (exerciseCorrectly.trim()) {
+    <pre class="text-box correct" dir="rtl">
+      <h3>روش انجام صحیح</h3>
+      <p>{{ exerciseCorrectly }}</p>
+    </pre>
+    }@else {
+    <ng-template #leftPlaceholder>
+      <div class="text-box correct empty"></div>
+    </ng-template>
+
+    }
+
+    <div class="main-image-wrapper">
+      <img
+        [src]="imageUrl || defaultImage"
+        (error)="onImageError($event)"
+        alt="Analysis Image"
+        class="main-image"
+      />
+    </div>
+
+    @if (musclesInvolved.trim()) {
+    <pre class="text-box correct" dir="rtl">
+      <h3>عضلات اصلی درگیر</h3>
+      <p>{{ musclesInvolved }}</p>
+
+      <h3>عضلات فرعی درگیر</h3>
+
+       <p>{{ accessoryMusclesInvolved }}</p>
+    </pre>
+    }@else {
+    <ng-template #leftPlaceholder>
+      <div class="text-box correct empty"></div>
+    </ng-template>
+
+    }
+
+    <button class="back-btn" (click)="goToModeSelector()">Back</button>
+  </div>
+</div>

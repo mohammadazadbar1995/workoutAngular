@@ -1,0 +1,6 @@
+.swal2-close {
+  justify-self: start !important;
+  &:focus {
+    box-shadow: none !important;
+  }
+}

@@ -1,0 +1,46 @@
+@use './tailwind';
+@use './font';
+@use './swal';
+
+html,
+body {
+  height: 100%;
+  // overflow: hidden;
+  background-color: rgb(226, 226, 226);
+  direction: rtl;
+  margin: 0;
+  // overflow-y: scroll;
+}
+body {
+  margin: 0;
+  font-family: IRANSansX !important;
+  color: black;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+input,
+textarea {
+  font-family: IRANSansX !important;
+}
+
+.card {
+  @apply w-full rounded-2xl bg-white/75 p-4;
+}
+
+.overlay-pair {
+  @apply overflow-hidden relative;
+}
+
+.overlay-pair::before {
+  content: '';
+  @apply absolute -left-12 top-0 w-36 h-full bg-white/10 transform -skew-x-[34deg];
+}
+
+.overlay-pair::after {
+  content: '';
+  @apply absolute -left-[22px] top-0 w-[155px] h-full bg-white/10 transform -skew-x-[42deg];
+}
