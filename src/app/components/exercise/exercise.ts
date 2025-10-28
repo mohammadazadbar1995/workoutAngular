@@ -1,5 +1,8 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { FeedbackMessages } from '../../enums/enums/exersice.enum';
+import { Subscription } from 'rxjs';
+import { ServerMessage, WebSocketService } from '../../services/web-socket-service';
 
 interface ExerciseInfo {
   name: string;
@@ -23,6 +26,9 @@ export class Exercise {
   accessoryMusclesInvolved: string = '';
   imageUrl: string = '';
   defaultImage = 'assets/images/default.png';
+  bodyPoints: { x: number; y: number; label: string }[] = [];
+
+  private sub?: Subscription;
 
   private exercises: Record<string, ExerciseInfo> = {
     BB: {
@@ -63,13 +69,55 @@ export class Exercise {
     },
   };
 
-  constructor(private route: ActivatedRoute, private router: Router) {}
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private wsService: WebSocketService
+  ) {}
 
   ngOnInit(): void {
     this.route.queryParams.subscribe((params) => {
       this.exerciseCode = params['code'];
       this.loadExercise(this.exerciseCode);
+
+      // this.sub = this.wsService.listen().subscribe((msg: ServerMessage) => {
+      //   if (msg.type === 'position') {
+      //     this.bodyPoints = [msg.payload];
+      //   } else if (msg.type === 'feedback') {
+      //     const { code } = msg.payload;
+      //     this.router.navigate(['/analysis'], { queryParams: { code } });
+      //   }
+      // });
+
+      this.route.queryParams.subscribe((params) => {
+        this.exerciseCode = params['code'];
+        this.loadExercise(this.exerciseCode);
+
+        console.log('[Exercise] listening to websocket...');
+        this.sub = this.wsService.listen().subscribe((msg: ServerMessage) => {
+          console.log('[Exercise] received:', msg);
+
+          if (msg.type === 'position') {
+            this.bodyPoints = [msg.payload];
+          } else if (msg.type === 'feedback') {
+            const { code } = msg.payload;
+            console.log('[Exercise] navigating to analysis with code', code);
+            this.router.navigate(['/analysis'], { queryParams: { code } });
+          }
+        });
+      });
+
+      // this.sub = this.wsService.listen().subscribe((msg: ServerMessage) => {
+      //   if (msg.type === 'position') {
+      //     this.bodyPoints = [msg.payload];
+      //   }
+      //   // No navigation anymore — only update live points
+      // });
     });
+  }
+
+  ngOnDestroy(): void {
+    this.sub?.unsubscribe();
   }
 
   loadExercise(code: string) {
@@ -84,6 +132,15 @@ export class Exercise {
       this.exerciseName = 'تمرین ناشناخته';
       this.exerciseCorrectly = '';
       this.imageUrl = this.defaultImage;
+    }
+  }
+
+  handleServerResponse(code: string) {
+    const message = FeedbackMessages[code];
+    if (message) {
+      this.router.navigate(['/analysis'], { queryParams: { code } });
+    } else {
+      console.warn('Unknown feedback code:', code);
     }
   }
 

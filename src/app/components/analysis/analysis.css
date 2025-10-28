@@ -8,6 +8,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+  font-family: 'IRANSans', sans-serif;
 }
 
 .logo {
@@ -17,40 +19,65 @@
 }
 
 .logo img {
-  height: 200px;
+  height: 180px;
+  width: auto;
 }
 
+/* --- 3-column layout --- */
 .content {
   display: flex;
   width: 100%;
+  height: 85%;
   gap: 20px;
   align-items: center;
+  justify-content: center;
 }
 
+/* --- Correct text box (right side) --- */
 .text-box.correct {
   background-color: #002fff;
   color: white;
   text-align: right;
+  direction: rtl;
   width: 15%;
-  margin-right: 3%;
+  min-width: 220px;
+  max-width: 300px;
   min-height: 500px;
   border-radius: 20px;
-  margin-left: 5%;
   padding: 20px;
-  text-wrap: inherit;
+  line-height: 1.6;
+  overflow-y: auto;
 }
 
+.text-box.correct h3 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+/* --- Error text box (left side) --- */
 .text-box.error {
   background-color: #1b0044;
   color: #ff4040;
   text-align: right;
-  margin-left: 3%;
+  direction: rtl;
   width: 15%;
+  min-width: 300px;
+  max-width: 300px;
   min-height: 500px;
   border-radius: 20px;
-  margin-right: 5%;
   padding: 20px;
-  text-wrap: inherit;
+  line-height: 1.6;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow: visible;
+  text-wrap: wrap;
+}
+
+.text-box.error h3 {
+  color: #ff4b4b;
+  margin-top: 0;
+  font-size: 1.1rem;
 }
 
 .text-box.empty {
@@ -59,6 +86,7 @@
   border: none;
 }
 
+/* --- Main image box (center) --- */
 .main-image-wrapper {
   width: 50%;
   display: flex;
@@ -70,8 +98,11 @@
   width: 500px;
   height: auto;
   border-radius: 20px;
+  object-fit: contain;
+  max-width: 100%;
 }
 
+/* --- Back button --- */
 .back-btn {
   position: absolute;
   top: 20px;
@@ -83,8 +114,106 @@
   padding: 10px 20px;
   cursor: pointer;
   font-weight: 600;
+  transition: background-color 0.3s ease;
 }
 
 .back-btn:hover {
-  opacity: 0.9;
+  background-color: #3154ff;
+}
+
+/* --- Scrollbar styling --- */
+.text-box::-webkit-scrollbar {
+  width: 6px;
+}
+.text-box::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+/* ✅ Responsive scaling without breaking structure */
+@media (max-width: 1600px) {
+  .text-box.correct,
+  .text-box.error {
+    width: 14%;
+    padding: 18px;
+    font-size: 0.95rem;
+  }
+  .main-image {
+    width: 420px;
+  }
+}
+
+@media (max-width: 1366px) {
+  .text-box.correct,
+  .text-box.error {
+    width: 13%;
+    padding: 15px;
+    font-size: 0.9rem;
+  }
+  .main-image {
+    width: 380px;
+  }
+  .logo img {
+    height: 140px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .text-box.correct,
+  .text-box.error {
+    width: 12%;
+    font-size: 0.85rem;
+    padding: 12px;
+  }
+  .main-image {
+    width: 340px;
+  }
+  .back-btn {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .content {
+    gap: 10px;
+  }
+
+  .text-box.correct,
+  .text-box.error {
+    width: 20%;
+    min-height: 400px;
+    font-size: 0.8rem;
+    padding: 10px;
+  }
+
+  .main-image {
+    width: 300px;
+  }
+
+  .logo img {
+    height: 110px;
+  }
+
+  .back-btn {
+    font-size: 0.75rem;
+    padding: 7px 14px;
+  }
+}
+
+.image-wrapper {
+  position: relative;
+}
+.points-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.point {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background: red;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
 }

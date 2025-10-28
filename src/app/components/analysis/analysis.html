@@ -4,25 +4,23 @@
   </div>
 
   <div class="content">
-    @if (correctText.trim()) {
-    <pre class="text-box correct" dir="rtl">
-      <h3>روش انجام صحیح</h3>
-      <p>{{ correctText }}</p>
-    </pre>
-    }@else {
-    <ng-template #leftPlaceholder>
-      <div class="text-box correct empty"></div>
-    </ng-template>
-
-    }
-
-    <div class="main-image-wrapper">
+    <div class="image-wrapper">
       <img
         [src]="imageUrl || defaultImage"
         (error)="onImageError($event)"
         alt="Analysis Image"
         class="main-image"
       />
+
+      <div class="points-overlay">
+        <div
+          *ngFor="let point of bodyPoints"
+          class="point"
+          [style.left.px]="point.x"
+          [style.top.px]="point.y"
+          [title]="point.label"
+        ></div>
+      </div>
     </div>
 
     @if (errorText.trim()) {
@@ -30,8 +28,7 @@
       <h3>خطا</h3>
       <p>{{ errorText }}</p>
     </pre>
-    }@else {
-
+    } @else {
     <ng-template #rightPlaceholder>
       <div class="text-box error empty"></div>
     </ng-template>
